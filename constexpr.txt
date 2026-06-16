@@ -1,0 +1,189 @@
+constexpr in C++ means "this value/function can be evaluated at compile time".
+
+It was introduced to improve performance and safety by moving calculations from runtime to compile time.
+
+1. Simple Meaning
+
+Normally:
+
+int x = 10;
+
+x is created at runtime.
+
+But with constexpr:
+
+constexpr int x = 10;
+
+the compiler knows the value during compilation itself.
+
+So no runtime calculation is needed.
+
+2. Why do we need constexpr?
+
+Benefits:
+
+Faster execution
+Compile-time validation
+Better optimization
+Useful in array sizes, templates, embedded systems, game engines, etc.
+3. constexpr Variable
+constexpr int size = 5;
+
+int arr[size];
+
+Since size is known at compile time, compiler can create array safely.
+
+Without constexpr:
+
+int size = 5;
+int arr[size]; // may fail in standard C++
+4. constexpr Function
+
+A constexpr function can run at compile time if inputs are known.
+
+Example:
+
+constexpr int square(int x)
+{
+    return x * x;
+}
+
+int main()
+{
+    constexpr int val = square(5);
+
+    std::cout << val;
+}
+
+Compiler directly replaces:
+
+constexpr int val = 25;
+5. Real World Example
+
+Suppose you are developing automotive software.
+
+Speed conversion:
+
+constexpr double kmToMeter(double km)
+{
+    return km * 1000;
+}
+
+Usage:
+
+constexpr double distance = kmToMeter(5);
+
+Compiler calculates 5000 during compile time.
+
+No runtime overhead.
+
+This is very useful in:
+
+Embedded systems
+AUTOSAR
+Game engines
+Mathematical libraries
+6. Runtime + Compile Time Both
+
+constexpr functions can also work at runtime.
+
+constexpr int add(int a, int b)
+{
+    return a + b;
+}
+
+int main()
+{
+    int x;
+    std::cin >> x;
+
+    int result = add(x, 10); // runtime
+}
+
+Because x is not known at compile time.
+
+So:
+
+Compile-time if values known
+Runtime otherwise
+7. Difference Between const and constexpr
+Feature	const	constexpr
+Constant variable	Yes	Yes
+Compile-time guarantee	No	Yes
+Functions allowed	No	Yes
+Better optimization	Limited	Better
+
+Example:
+
+const int x = 10;      // maybe compile time
+constexpr int y = 10;  // definitely compile time
+8. Important Rule
+
+Everything used inside constexpr must also be compile-time valid.
+
+Wrong:
+
+int x = 5;
+
+constexpr int y = x; // ERROR
+
+Because x is runtime variable.
+
+Correct:
+
+constexpr int x = 5;
+constexpr int y = x;
+9. C++14 and Later Improvement
+
+Before C++14:
+
+Only single return statement allowed.
+
+After C++14:
+
+Loops and multiple statements allowed.
+
+Example:
+
+constexpr int factorial(int n)
+{
+    int result = 1;
+
+    for(int i = 1; i <= n; i++)
+        result *= i;
+
+    return result;
+}
+10. Interview Definition
+
+constexpr tells the compiler that a variable or function can be evaluated at compile time, improving performance and enabling compile-time optimizations.
+
+11. Real Interview Example
+#include <iostream>
+
+constexpr int cube(int x)
+{
+    return x * x * x;
+}
+
+int main()
+{
+    constexpr int val = cube(3);
+
+    std::cout << val;
+}
+
+Output:
+
+27
+
+Compiler replaces it directly with:
+
+std::cout << 27;
+12. Easy Memory Trick
+const → read-only
+constexpr → compile-time constant
+
+Think:
+
+constexpr = constant expression

@@ -1,0 +1,54 @@
+C Topics
+	- bit wise operations
+	- IPC(inter process communication)
+	- dynamic memory allocations and deallocations
+	
+C++ Topics
+	- class constructor and destructor
+	- All OOP concepts(including associations, Aggregation, Composition)
+	- const to pointer and pointer to const
+	- abstract class
+	- Pure virtual function(5 examples)
+	- Types of polymorphism(5 exaples each) (why oveloading is not possible by changing return type) done
+	- Vitual function (Vtable and Vptr with examples)
+	- object slicing and solution 
+	- Dynamic memory allocations with delete and deallocation (examples)
+	- lamda expression [access to cureent scop](input paramter)-> return type{function body}
+	- Namspace
+	- Smart Pointers (unique , shared , weak) done
+	- make_unique, make_shared properties (why make_) done
+	- Design Patterns (creational pattern (Singletone, Factory), structural design pattern, Behevioural Design Pattern)
+	- Types of pointers (const, nullptr, danfling, function)
+	- Types Casting (static_cast, Dynamic_cast, const_cast, interprited_cast)
+	- RAII
+	- RTTI
+	- SOLID Principles (All with examples ) -- IMP
+	- constexpr 
+	- Threads
+	- Mutex(lock_guard, unique_lock, condtion variables)
+	- Make
+STL's
+	- Vector
+	- List
+	- Arrays
+	- maps
+	- stack
+	- Queue
+	
+GIT
+	- All command
+	- push
+	- commit
+	- add 
+	- rebase
+	- oneline
+	
+Code
+	- logger
+	- employee managment systemt
+	- student managment system 
+	- payment system
+
+Multi threading how works
+thread communication 
+nice value 
